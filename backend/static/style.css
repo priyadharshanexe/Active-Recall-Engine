@@ -1,0 +1,512 @@
+/* =========================
+   GLOBAL RESET & BASE
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #111;
+  background: #ffffff;
+  scroll-behavior: smooth;
+}
+
+/* =========================
+   NAVBAR (LIGHT GLASS)
+========================= */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 14px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  z-index: 100;
+}
+
+nav .logo {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 22px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #111;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+nav a:hover {
+  opacity: 1;
+}
+
+/* =========================
+   FULL SCREEN SECTIONS
+========================= */
+.screen {
+  min-height: 100vh;   
+  padding-top: 90px;
+  padding-bottom: 60px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+/* =========================
+   HERO SECTION
+========================= */
+.hero {
+  background:
+    radial-gradient(
+      circle at 70% 60%,
+      rgba(255, 200, 220, 0.9),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 20% 80%,
+      rgba(180, 220, 255, 0.9),
+      transparent 45%
+    ),
+    linear-gradient(
+      135deg,
+      #e6ecff,
+      #f4e8ff,
+      #fff1f7
+    );
+}
+
+.hero h1 {
+  font-size: 48px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  max-width: 650px;
+  font-size: 18px;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+.scroll-hint {
+  margin-top: 50px;
+  font-size: 20px;
+  opacity: 0.7;
+}
+
+/* =========================
+   FLASHCARDS SECTION
+========================= */
+#flashcards {
+  background:
+    radial-gradient(
+      circle at 30% 40%,
+      rgba(200, 230, 255, 0.9),
+      transparent 50%
+    ),
+    linear-gradient(
+      135deg,
+      #f0f9ff,
+      #e0f2fe,
+      #ffffff
+    );
+}
+
+/* =========================
+   QUIZ SECTION
+========================= */
+#quiz {
+  background:
+    radial-gradient(
+      circle at 70% 30%,
+      rgba(220, 200, 255, 0.9),
+      transparent 50%
+    ),
+    linear-gradient(
+      135deg,
+      #faf5ff,
+      #ede9fe,
+      #ffffff
+    );
+}
+
+/* =========================
+   SIMPLIFIER SECTION
+========================= */
+#simplify {
+  background:
+    radial-gradient(
+      circle at 50% 70%,
+      rgba(200, 255, 220, 0.9),
+      transparent 50%
+    ),
+    linear-gradient(
+      135deg,
+      #ecfdf5,
+      #d1fae5,
+      #ffffff
+    );
+}
+
+/* =========================
+   SUMMARY SECTION
+========================= */
+#summary {
+  background:
+    radial-gradient(
+      circle at 30% 60%,
+      rgba(255, 220, 200, 0.9),
+      transparent 50%
+    ),
+    linear-gradient(
+      135deg,
+      #fff7ed,
+      #ffedd5,
+      #ffffff
+    );
+}
+
+/* =========================
+   COMMON TEXT STYLES
+========================= */
+.screen h2 {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+.screen p {
+  font-size: 16px;
+  opacity: 0.85;
+  margin-bottom: 20px;
+}
+
+/* =========================
+   INPUT AREA
+========================= */
+textarea {
+  width: 60%;
+  height: 130px;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  outline: none;
+
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+
+  font-size: 15px;
+  resize: none;
+}
+
+/* =========================
+   BUTTON STYLE
+========================= */
+button {
+  margin-top: 16px;
+  padding: 14px 32px;
+  border-radius: 30px;
+  border: none;
+
+  background: linear-gradient(
+    135deg,
+    #6366f1,
+    #a855f7
+  );
+
+  color: white;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 15px 30px rgba(99, 102, 241, 0.35);
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 40px rgba(99, 102, 241, 0.45);
+}
+
+/* =========================
+   OUTPUT AREAS
+========================= */
+#flashcardOutput,
+#quizOutput,
+#simplifyOutput,
+#summaryOutput {
+  margin-top: 25px;
+  max-width: 70%;
+}
+
+/* Flashcard cards */
+#flashcardOutput div {
+  background: rgba(255, 255, 255, 0.7);
+  padding: 14px 18px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Summary list */
+#summaryOutput li {
+  text-align: left;
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+/* =========================
+   FADE-IN ANIMATION
+========================= */
+/* .fade-section {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.9s ease;
+} */
+
+.fade-section {
+  opacity: 1;
+  transform: none;
+}
+
+.fade-section.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================
+   SECTION INDICATOR
+========================= */
+#section-indicator {
+  position: fixed;
+  top: 70px;
+  right: 25px;
+  padding: 10px 18px;
+  font-size: 14px;
+
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+
+  z-index: 99;
+}
+
+/* =========================
+   SCROLL HINT ANIMATION
+========================= */
+.scroll-hint {
+  margin-top: 50px;
+  font-size: 18px;
+  animation: bounce 1.6s infinite;
+  opacity: 0.8;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+.hero-desc {
+  max-width: 720px;
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 40px;
+  opacity: 0.9;
+}
+
+/* MODE CARDS */
+.mode-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 800px;
+}
+
+.mode-card {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  padding: 22px;
+  border-radius: 18px;
+  text-align: left;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+}
+
+.mode-card:hover {
+  transform: translateY(-6px);
+}
+
+.mode-card h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.mode-card p {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.mode-card {
+  cursor: pointer;
+}
+
+.mode-card::after {
+  content: "→";
+  float: right;
+  opacity: 0.4;
+  font-size: 18px;
+}
+
+#weak-area {
+  background:
+    radial-gradient(
+      circle at 50% 40%,
+      rgba(255, 180, 180, 0.9),
+      transparent 45%
+    ),
+    linear-gradient(
+      135deg,
+      #fff1f2,
+      #ffe4e6,
+      #ffffff
+    );
+}
+
+.weak-item {
+  background: rgba(255, 255, 255, 0.7);
+  padding: 14px 18px;
+  border-radius: 14px;
+  margin-top: 12px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+.quiz-question {
+  background: rgba(255,255,255,0.7);
+  padding: 18px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+  text-align: left;
+  width: 65%;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+.flashcard h4 {
+  margin-bottom: 6px;
+}
+
+.flashcard:hover {
+  transform: translateY(-3px);
+  transition: 0.2s ease;
+}
+
+/* =========================
+   STABLE FLASHCARDS
+========================= */
+
+.flashcard {
+  width: 100%;
+  max-width: 900px;
+  margin: 16px auto;
+  padding: 18px 22px;
+  border-radius: 16px;
+
+  background: rgba(255,255,255,0.8);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+
+  cursor: pointer;
+}
+
+/* TERM */
+.flashcard-term {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+/* DEFINITION (HIDDEN BY DEFAULT) */
+.flashcard-definition {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+
+  display: none;
+}
+
+/* CLICK TO TOGGLE */
+.flashcard.active .flashcard-definition {
+  display: block;
+}
+
+.quiz-card {
+  background: rgba(255,255,255,0.85);
+  padding: 16px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.quiz-question {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+#submitQuizBtn {
+  margin-top: 20px;
+  padding: 14px 34px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.quiz-score {
+  margin-top: 20px;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+#weakAreaOutput h3 {
+  margin-top: 25px;
+}
+
+.quiz-card.correct {
+  border: 2px solid #22c55e;
+}
+
+.quiz-card.wrong {
+  border: 2px solid #ef4444;
+}

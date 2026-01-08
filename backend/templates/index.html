@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Active Recall Engine</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <span class="logo">A.R.E</span>
+  <ul>
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#flashcards">Flashcards</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="#simplify">Simplify</a></li>
+    <li><a href="#summary">Summary</a></li>
+  </ul>
+</nav>
+<div id="section-indicator">
+  You are in: <span id="current-section">Home</span>
+</div>
+
+
+<!-- SCREEN 1: HERO -->
+<section id="hero" class="screen hero fade-section">
+
+  <h1>Active Recall Engine</h1>
+
+  <p class="hero-desc">
+    An AI-powered learning platform that helps students
+    understand, memorize, revise, and test concepts
+    using proven learning techniques.
+  </p>
+
+  <div class="mode-cards">
+
+    <div class="mode-card" onclick="goToSection('flashcards')">
+      <h3>📘 Flashcards</h3>
+      <p>Memorize key concepts using active recall.</p>
+    </div>
+
+    <div class="mode-card" onclick="goToSection('quiz')">
+      <h3>📝 Quiz</h3>
+      <p>Test your understanding and find weak areas.</p>
+    </div>
+
+    <div class="mode-card" onclick="goToSection('simplify')">
+      <h3>🧠 Simplify</h3>
+      <p>Understand topics with simple explanations.</p>
+    </div>
+
+    <div class="mode-card" onclick="goToSection('summary')">
+      <h3>📄 Summary</h3>
+      <p>Quick exam-ready revision notes.</p>
+    </div>
+
+  </div>
+
+  <div class="scroll-hint">↓ Scroll to start learning</div>
+
+</section>
+
+<!-- SCREEN 2: FLASHCARDS -->
+<section id="flashcards" class="screen fade-section">
+  <h2>📘 Flashcards</h2>
+  <p>You are in: <b>Memorization Mode</b></p>
+
+  <textarea id="flashcardText" placeholder="Paste your notes here..."></textarea>
+  <button id="flashcardBtn" onclick="generate('flashcard')">Generate Flashcards</button>
+
+  <div id="flashcardOutput"></div>
+</section>
+
+<!-- SCREEN 3: QUIZ -->
+<section id="quiz" class="screen fade-section">
+  <h2>📝 Quiz</h2>
+  <p>You are in: <b>Self-Assessment Mode</b></p>
+
+  <textarea id="quizText" placeholder="Paste your notes here..."></textarea>
+  <button id="quizBtn" onclick="generate('quiz')">Start Quiz</button>
+
+  <div id="quizOutput"></div>
+</section>
+
+<section id="weak-area" class="screen fade-section">
+  <h2>⚠ Weak Areas Detected</h2>
+
+  <p>
+    Based on your quiz performance, these are the concepts
+    you should revise first.
+  </p>
+
+  <div id="weakAreaOutput">
+    <p>No weak areas yet. Take a quiz to begin.</p>
+  </div>
+</section>
+
+<!-- SCREEN 4: SIMPLIFIER -->
+<section id="simplify" class="screen fade-section">
+  <h2>🧠 Explain Like I’m 12</h2>
+  <p>You are in: <b>Understanding Mode</b></p>
+
+  <textarea id="simplifyText" placeholder="Paste your topic here..."></textarea>
+  <button id="simplifyBtn" onclick="generate('simplify')">Simplify</button>
+
+  <div id="simplifyOutput"></div>
+</section>
+
+<!-- SCREEN 5: SUMMARY -->
+<section id="summary" class="screen fade-section">
+  <h2>📄 Smart Summary</h2>
+  <p>You are in: <b>Revision Mode</b></p>
+
+  <textarea id="summaryText" placeholder="Paste your notes here..."></textarea>
+  <button id="summaryBtn" onclick="generate('summary')">Generate Summary</button>
+
+  <ul id="summaryOutput"></ul>
+</section>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
