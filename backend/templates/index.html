@@ -2,13 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Active Recall Engine</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to study tools</a>
 
 <!-- NAVBAR -->
-<nav>
+<nav aria-label="Main navigation">
   <span class="logo">A.R.E</span>
   <ul>
     <li><a href="#hero">Home</a></li>
@@ -23,8 +26,9 @@
 </div>
 
 
+<main id="main" tabindex="-1">
 <!-- SCREEN 1: HERO -->
-<section id="hero" class="screen hero fade-section">
+<section data-title="Home" id="hero" class="screen hero fade-section">
 
   <h1>Active Recall Engine</h1>
 
@@ -36,25 +40,25 @@
 
   <div class="mode-cards">
 
-    <div class="mode-card" onclick="goToSection('flashcards')">
-      <h3>📘 Flashcards</h3>
+    <a class="mode-card" href="#flashcards">
+      <h2 class="mode-title">📘 Flashcards</h2>
       <p>Memorize key concepts using active recall.</p>
-    </div>
+    </a>
 
-    <div class="mode-card" onclick="goToSection('quiz')">
-      <h3>📝 Quiz</h3>
+    <a class="mode-card" href="#quiz">
+      <h2 class="mode-title">📝 Quiz</h2>
       <p>Test your understanding and find weak areas.</p>
-    </div>
+    </a>
 
-    <div class="mode-card" onclick="goToSection('simplify')">
-      <h3>🧠 Simplify</h3>
+    <a class="mode-card" href="#simplify">
+      <h2 class="mode-title">🧠 Simplify</h2>
       <p>Understand topics with simple explanations.</p>
-    </div>
+    </a>
 
-    <div class="mode-card" onclick="goToSection('summary')">
-      <h3>📄 Summary</h3>
+    <a class="mode-card" href="#summary">
+      <h2 class="mode-title">📄 Summary</h2>
       <p>Quick exam-ready revision notes.</p>
-    </div>
+    </a>
 
   </div>
 
@@ -63,28 +67,32 @@
 </section>
 
 <!-- SCREEN 2: FLASHCARDS -->
-<section id="flashcards" class="screen fade-section">
+<section data-title="Flashcards" id="flashcards" class="screen fade-section">
   <h2>📘 Flashcards</h2>
   <p>You are in: <b>Memorization Mode</b></p>
 
-  <textarea id="flashcardText" placeholder="Paste your notes here..."></textarea>
-  <button id="flashcardBtn" onclick="generate('flashcard')">Generate Flashcards</button>
+  <label class="input-label" for="flashcardText">Study notes for flashcards</label>
+  <textarea id="flashcardText" placeholder="Paste your notes here..." maxlength="{{ max_text_length }}" aria-describedby="flashcardStatus"></textarea>
+  <button id="flashcardBtn" type="button">Generate Flashcards</button>
 
-  <div id="flashcardOutput"></div>
+  <p id="flashcardStatus" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
+  <div id="flashcardOutput" class="output" role="region" aria-label="Generated flashcard material" aria-busy="false"></div>
 </section>
 
 <!-- SCREEN 3: QUIZ -->
-<section id="quiz" class="screen fade-section">
+<section data-title="Quiz" id="quiz" class="screen fade-section">
   <h2>📝 Quiz</h2>
   <p>You are in: <b>Self-Assessment Mode</b></p>
 
-  <textarea id="quizText" placeholder="Paste your notes here..."></textarea>
-  <button id="quizBtn" onclick="generate('quiz')">Start Quiz</button>
+  <label class="input-label" for="quizText">Study notes for the quiz</label>
+  <textarea id="quizText" placeholder="Paste your notes here..." maxlength="{{ max_text_length }}" aria-describedby="quizStatus"></textarea>
+  <button id="quizBtn" type="button">Start Quiz</button>
 
-  <div id="quizOutput"></div>
+  <p id="quizStatus" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
+  <div id="quizOutput" class="output" role="region" aria-label="Generated quiz material" aria-busy="false"></div>
 </section>
 
-<section id="weak-area" class="screen fade-section">
+<section data-title="Weak Areas" id="weak-area" class="screen fade-section">
   <h2>⚠ Weak Areas Detected</h2>
 
   <p>
@@ -92,34 +100,38 @@
     you should revise first.
   </p>
 
-  <div id="weakAreaOutput">
+  <div id="weakAreaOutput" class="output">
     <p>No weak areas yet. Take a quiz to begin.</p>
   </div>
 </section>
 
 <!-- SCREEN 4: SIMPLIFIER -->
-<section id="simplify" class="screen fade-section">
+<section data-title="Simplify" id="simplify" class="screen fade-section">
   <h2>🧠 Explain Like I’m 12</h2>
   <p>You are in: <b>Understanding Mode</b></p>
 
-  <textarea id="simplifyText" placeholder="Paste your topic here..."></textarea>
-  <button id="simplifyBtn" onclick="generate('simplify')">Simplify</button>
+  <label class="input-label" for="simplifyText">Study notes for a simple explanation</label>
+  <textarea id="simplifyText" placeholder="Paste your topic here..." maxlength="{{ max_text_length }}" aria-describedby="simplifyStatus"></textarea>
+  <button id="simplifyBtn" type="button">Simplify</button>
 
-  <div id="simplifyOutput"></div>
+  <p id="simplifyStatus" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
+  <div id="simplifyOutput" class="output" role="region" aria-label="Generated simplify material" aria-busy="false"></div>
 </section>
 
 <!-- SCREEN 5: SUMMARY -->
-<section id="summary" class="screen fade-section">
+<section data-title="Summary" id="summary" class="screen fade-section">
   <h2>📄 Smart Summary</h2>
   <p>You are in: <b>Revision Mode</b></p>
 
-  <textarea id="summaryText" placeholder="Paste your notes here..."></textarea>
-  <button id="summaryBtn" onclick="generate('summary')">Generate Summary</button>
+  <label class="input-label" for="summaryText">Study notes for a summary</label>
+  <textarea id="summaryText" placeholder="Paste your notes here..." maxlength="{{ max_text_length }}" aria-describedby="summaryStatus"></textarea>
+  <button id="summaryBtn" type="button">Generate Summary</button>
 
-  <ul id="summaryOutput"></ul>
+  <p id="summaryStatus" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
+  <ul id="summaryOutput" class="output" aria-label="Generated summary material" aria-busy="false"></ul>
 </section>
 
-<script src="/static/script.js"></script>
+</main>
 
 </body>
 </html>
